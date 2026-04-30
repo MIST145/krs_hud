@@ -3,7 +3,10 @@
 
 Config = {}
 
-Config.Debug = false 
+-- Global HUD visibility flag used during minimap initialisation
+HUD_VISIBLE = true
+
+Config.Debug = false
 
 
 Config.Speedometer = {
@@ -19,7 +22,7 @@ Config.InfoPlayer = {
     serverName = "SERVER NAME",
     subName = "ROLEPLAY",
     logo = "nui://krs_hud/web/images/logo.png",
-    updateInterval = 1000, 
+    updateInterval = 1000,
     money = {
         useCash = true,
         useBank = true,
@@ -29,7 +32,7 @@ Config.InfoPlayer = {
     },
     bank = {
         enabled = true,
-        refreshInterval = 5000 
+        refreshInterval = 5000
     },
     job = {
         fallback = "Unemployed"
@@ -44,8 +47,8 @@ Config.WeaponStress = {
         [`WEAPON_ASSAULTRIFLE`] = 3,
         [`WEAPON_SNIPERRIFLE`] = 5,
     },
-    chance = 70,     
-    cooldown = 800,   
+    chance = 70,
+    cooldown = 800,
 }
 
 return Config
