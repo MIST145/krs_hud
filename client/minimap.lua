@@ -50,7 +50,9 @@ function loadMinimap(state)
         end
     end
 
-    DisplayRadar(finalState)
+    -- FIX: was `DisplayRadar(finalState)` — finalState was undefined.
+    -- Correctly uses the `state` parameter passed into this function.
+    DisplayRadar(state)
 
     local defaultAspectRatio = 1920 / 1080
     local resolutionX, resolutionY = GetActiveScreenResolution()
