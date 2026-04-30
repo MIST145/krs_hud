@@ -132,15 +132,9 @@ local function stopSpeedometer()
     end
 end
 
-RegisterNetEvent('QBCore:Client:VehicleInfo', function(data)
-    if not data or not data.event then return end
-
-    if data.event == 'Entered' then
-        startSpeedometer(data.vehicle)
-    elseif data.event == 'Left' then
-        stopSpeedometer()
-    end
-end)
+-- ESX: vehicle detection handled entirely by ox_lib cache.
+-- The QBCore:Client:VehicleInfo handler has been removed as it was
+-- redundant — lib.onCache('vehicle') below provides identical behaviour.
 
 lib.onCache('vehicle', function(vehicle)
     if vehicle then
@@ -150,6 +144,7 @@ lib.onCache('vehicle', function(vehicle)
     end
 end)
 
+-- Handle case where resource starts while player is already in a vehicle
 CreateThread(function()
     Wait(1000)
 
