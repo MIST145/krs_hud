@@ -18,7 +18,6 @@ local function getVoiceLevel(prox)
         elseif prox.mode == "shout" then
             return "Far"
         end
-
         return prox.mode
     end
 
@@ -78,10 +77,12 @@ CreateThread(function()
     while true do
         Wait(Config.InfoPlayer.updateInterval)
 
-        local PlayerData = QBX.PlayerData
+        -- ESX: replaces QBX.PlayerData
+        local PlayerData = ESX.GetPlayerData()
         local jobName = Config.InfoPlayer.job.fallback
 
         if PlayerData and PlayerData.job then
+            -- ESX job object: { name, label, grade, grade_name, grade_label, ... }
             jobName = PlayerData.job.label or PlayerData.job.name or jobName
         end
 
@@ -106,14 +107,18 @@ CreateThread(function()
     end
 end)
 
-RegisterNetEvent('hud:client:setPlayerInfo', function(data)
+RegisterNetEvent('hud:client:setPlayerInfo')
+AddEventHandler('hud:client:setPlayerInfo', function(data)
     if not data then return end
-    if data.bank ~= nil then 
+    if data.bank ~= nil then
         serverBank = data.bank
-        last.bank = nil 
+        last.bank = nil  -- force update next cycle
     end
 end)
 
-RegisterNetEvent('qbx_core:client:onJobUpdate', function(job)
+-- ESX: replaces qbx_core:client:onJobUpdate
+RegisterNetEvent('esx:setJob')
+AddEventHandler('esx:setJob', function(job)
+    -- Invalidate job cache so the loop picks up the new job on next tick
     last.jobName = nil
 end)
