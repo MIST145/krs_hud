@@ -2,21 +2,20 @@ fx_version 'cerulean'
 game 'gta5'
 lua54 'yes'
 name "krs_hud"
-description "React + Mantine"
-author "Krs Scripts - karos7804"
-version "1.0.0"
+description "React + Mantine HUD — ESX-Legacy conversion"
+author "Krs Scripts - karos7804 (ESX port)"
+version "1.1.0"
 
 shared_scripts {
     '@ox_lib/init.lua',
-    '@qbx_core/modules/lib.lua',
+    '@es_extended/imports.lua',
     'shared/logger.lua',
     'shared/config.lua'
 }
 
 client_scripts {
-    '@qbx_core/modules/playerdata.lua',
-    'client/global.lua',  
-    'client/civic.lua',  
+    'client/global.lua',
+    'client/civic.lua',
     'client/minimap.lua',
     'client/init.lua',
     'client/status.lua',
